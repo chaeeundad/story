@@ -3,9 +3,14 @@ import Base from '../layouts/Base.astro';
 ---
 <Base title="소개 — mino." description="소프트웨어를 만들고 회사를 운영하며, 궁금한 것들을 질문하고 기록하는 사람의 이야기.">
 <section class="intro">
-  <div class="eyebrow">소개</div>
-  <h1>글을 쓰는 사람</h1>
-  <p class="lead">궁금한 것이 많아서, 아직 생각 중입니다.</p>
+  <div class="author-intro">
+    <div class="author-copy">
+      <div class="eyebrow">소개</div>
+      <h1>글을 쓰는 사람</h1>
+      <p class="lead">궁금한 것이 많아서, 아직 생각 중입니다.</p>
+    </div>
+    <img class="portrait" src="/images/author-mino.webp" alt="이민호" width="656" height="663" />
+  </div>
 </section>
 <article class="prose about-writing">
   <p>소프트웨어를 만들고 회사를 운영하는 일을 하고 있다.</p>
@@ -19,3 +24,11 @@ import Base from '../layouts/Base.astro';
   <p>아직 답을 찾지 못한 질문이 많다. 그래서 계속 생각하고, 대화하고, 기록하려고 한다.</p>
 </article>
 </Base>
+<style>
+  .author-intro { display: flex; align-items: center; justify-content: space-between; gap: 2rem; width: 100%; }
+  .portrait { width: 168px; height: auto; flex: none; border-radius: 50%; box-shadow: 0 4px 18px rgb(34 55 48 / 12%); }
+  @media (max-width: 650px) {
+    .author-intro { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
+    .portrait { width: 108px; }
+  }
+</style>
