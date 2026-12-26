@@ -119,15 +119,7 @@ D1 tables; preserve the data and signing key.
 
 ## Book edition
 
-The complete revised book **아직 생각 중입니다** is available at `/books/vol1/`.
-Its single source is `books/vol1/manuscript.md`; metadata, illustrations, editorial
-history, and print production notes live alongside it. See
-[book production](books/vol1/PRODUCTION.md). The original ten standalone essay
-pages and reaction data remain unchanged.
-
-The restored web book renders the final manuscript in full without JavaScript.
-`?mode=ebook` enables chapter-by-chapter reading, previous/next navigation, adjustable
-type and three backgrounds. Reading position and appearance are stored only in the
-reader’s browser. Desktop TOC and mobile collapsible TOC share the same anchors.
-`npm run build` verifies all 748 final manuscript blocks, 16 illustrations, book
-anchors and the migrated sitemap against the published HTML.
+The homepage lists new essays first. The three parts at `/#book` link to the
+ten original posts in print order. New posts automatically join the first group.
+The former reader URL `/books/vol1/` redirects to this index.
+Print sources remain in [books/vol1](books/vol1/PRODUCTION.md).
