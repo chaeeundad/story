@@ -20,6 +20,8 @@ before(async () => {
   await db.prepare("INSERT INTO reaction_articles (slug) VALUES ('when-we-accept-the-world-we-made')").run();
   await db.prepare("INSERT INTO reaction_articles (slug) VALUES ('let-me-live-my-own-life')").run();
   await db.prepare("INSERT INTO reaction_articles (slug) VALUES ('still-we-live-tomorrow')").run();
+  const aquariumMigration = await readFile('workers/reactions/migrations/0012_aquarium_essay.sql', 'utf8');
+  await db.prepare(aquariumMigration.trim()).run();
   const filmMigration = await readFile('workers/reactions/migrations/0011_film_essay.sql', 'utf8');
   await db.prepare(filmMigration.replace(/--[^\n]*/g, '').trim()).run();
 });
@@ -122,6 +124,18 @@ test('film essay migration preserves previous reactions and supports reversible 
   assert.deepEqual(await (await req({cookie,path})).json(), {count:0,liked:false});
   assert.deepEqual(await (await req({method:'PUT',cookie,path,body:{liked:true}})).json(), {count:1,liked:true});
   const sql = await readFile('workers/reactions/migrations/0011_film_essay.sql', 'utf8');
+  await db.prepare(sql.replace(/--[^\n]*/g, '').trim()).run();
+  assert.deepEqual(await (await req({cookie,path})).json(), {count:1,liked:true});
+  assert.deepEqual(await (await req({method:'PUT',cookie,path,body:{liked:false}})).json(), {count:0,liked:false});
+  assert.deepEqual(await (await req({cookie})).json(), previous);
+});
+test('aquarium essay migration preserves previous reactions and supports reversible independent likes', async () => {
+  const cookie = await visitor('192.0.2.80');
+  const path = '/api/reactions?slug=how-big-is-our-aquarium';
+  const previous = await (await req({cookie})).json();
+  assert.deepEqual(await (await req({cookie,path})).json(), {count:0,liked:false});
+  assert.deepEqual(await (await req({method:'PUT',cookie,path,body:{liked:true}})).json(), {count:1,liked:true});
+  const sql = await readFile('workers/reactions/migrations/0012_aquarium_essay.sql', 'utf8');
   await db.prepare(sql.replace(/--[^\n]*/g, '').trim()).run();
   assert.deepEqual(await (await req({cookie,path})).json(), {count:1,liked:true});
   assert.deepEqual(await (await req({method:'PUT',cookie,path,body:{liked:false}})).json(), {count:0,liked:false});

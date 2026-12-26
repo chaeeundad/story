@@ -159,6 +159,17 @@
       "width": 1280,
       "height": 853,
       "smallWidth": 480
+    },
+    "aquarium": {
+      "source": "public/images/essays/aquarium.jpg",
+      "alt": "물 밖으로 이어진 경사로 아래에서 정면을 바라보는 거북이",
+      "caption": "우리 집 두 자짜리 어항에 사는 열 살 된 거북이.",
+      "src": "/images/essays/aquarium.webp",
+      "small": "/images/essays/aquarium-small.webp",
+      "social": "/images/essays/aquarium.jpg",
+      "width": 1280,
+      "height": 960,
+      "smallWidth": 480
     }
   },
   "posts": {
@@ -246,6 +257,11 @@
       "cover": "9",
       "vignettes": [],
       "coverAfter": "그 흐름이 내가 하려던 말과 맞는지 읽는 시간이 따로 필요했다."
+    },
+    "how-big-is-our-aquarium": {
+      "cover": "aquarium",
+      "vignettes": [],
+      "coverAfter": "한참을 가도 앞에 걸리는 것이 없는 곳에 내려놓으면 어디까지 가려나 궁금했다."
     }
   }
 }

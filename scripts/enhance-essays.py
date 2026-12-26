@@ -29,6 +29,7 @@ def place_markdown(md, anchor, illustration):
 
 def figure(asset_id, vignette=False):
     a = DATA['assets'][asset_id]
+    caption = a.get('caption', '책에 사용한 창작 삽화 · 실제 인물이나 사건의 기록이 아닙니다.')
     classes = 'essay-illustration' + (' is-vignette' if vignette else '') + (' is-portrait' if a['height'] > a['width'] else '')
     size = 420 if vignette else (340 if a['height'] > a['width'] else 620)
     return (f'<!-- essay-illustration:{asset_id} -->'
@@ -37,7 +38,7 @@ def figure(asset_id, vignette=False):
         f'sizes="(max-width: {size + 44}px) calc(100vw - 44px), {size}px" '
         f'width="{a["width"]}" height="{a["height"]}" alt="{html.escape(a["alt"], quote=True)}" '
         'loading="lazy" decoding="async">'
-        '<figcaption>책에 사용한 창작 삽화 · 실제 인물이나 사건의 기록이 아닙니다.</figcaption>'
+        f'<figcaption>{html.escape(caption)}</figcaption>'
         '</figure><!-- /essay-illustration -->')
 
 def enhance(slug):

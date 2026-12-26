@@ -5,6 +5,8 @@ const manifest = JSON.parse(await readFile(file, 'utf8'));
 const root = new URL('../', import.meta.url);
 await mkdir(new URL('public/images/essays/', root), {recursive: true});
 for (const [id, asset] of Object.entries(manifest.assets)) {
+  // Published photographs supply their own responsive files.
+  if (asset.source === 'public' + asset.social) continue;
   const source = new URL(asset.source, root);
   const image = sharp(await readFile(source));
   const original = await image.metadata();
